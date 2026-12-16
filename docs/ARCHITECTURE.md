@@ -2,6 +2,21 @@
 
 The project is structured to stay simple for small bots while providing clear boundaries for larger applications.
 
+## Layout
+
+```text
+src/
+├── commands/      # Slash commands organized by domain
+├── config/        # Environment variable validation
+├── events/        # Discord event listeners
+├── handlers/      # Command discovery, registration, and execution
+├── types/         # Shared TypeScript contracts
+├── utils/         # Logging, cooldowns, and application errors
+├── deploy.ts      # Slash command deployment
+├── healthServer.ts
+└── index.ts       # Bot entry point
+```
+
 ## Commands
 
 Commands live under `src/commands/` and are organized by domain. The command loader recursively discovers them, so no central registry needs to be edited when a command is added.

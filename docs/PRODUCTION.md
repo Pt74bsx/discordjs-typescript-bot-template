@@ -2,7 +2,7 @@
 
 ## Recommended cycle
 
-1. Install dependencies with `npm install`.
+1. Install dependencies with `npm ci`.
 2. Run `npm run verify`.
 3. Build with `npm run build`.
 4. Deploy slash commands with `npm run deploy`.

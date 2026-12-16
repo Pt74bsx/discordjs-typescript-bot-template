@@ -1,9 +1,11 @@
 import { readdirSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { createRequire } from 'node:module';
+import { extname, join, relative, sep } from 'node:path';
 import type { Command, CommandModule } from '../types/command';
 import { logger } from '../utils/logger';
 
 const commandsDirectory = join(__dirname, '..', 'commands');
+const requireCommand = createRequire(__filename);
 
 const filesRecursively = (directory: string, extension: '.js' | '.ts'): string[] => {
   const files: string[] = [];
@@ -26,7 +28,7 @@ const filesRecursively = (directory: string, extension: '.js' | '.ts'): string[]
 
 const commandExtension = (): '.js' | '.ts' => {
   // `tsx` executes directly from src, while the production build executes from dist.
-  return __dirname.split(sep).includes('dist') ? '.js' : '.ts';
+  return extname(__filename) === '.ts' ? '.ts' : '.js';
 };
 
 export const loadCommands = (): Map<string, Command> => {
@@ -35,7 +37,7 @@ export const loadCommands = (): Map<string, Command> => {
 
   for (const file of filesRecursively(commandsDirectory, extension).sort()) {
     const relativePath = relative(commandsDirectory, file).split(sep).join('/');
-    const module = require(file) as CommandModule;
+    const module = requireCommand(file) as CommandModule;
     const command = module.default;
 
     if (!command?.data?.name || typeof command.execute !== 'function') {

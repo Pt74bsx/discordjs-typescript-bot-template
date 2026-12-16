@@ -5,7 +5,7 @@ Thanks for contributing to the template.
 ## Before opening a Pull Request
 
 ```bash
-npm install
+npm ci
 npm run verify
 ```
 
