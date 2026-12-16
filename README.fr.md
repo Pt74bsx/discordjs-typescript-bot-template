@@ -1,103 +1,52 @@
-# Discord.js TypeScript Bot Template — Français
+# Template de bot Discord.js en TypeScript
 
-Version française de la documentation principale.
+[Read the documentation in English](README.md)
 
-> Une template Discord.js + TypeScript propre, sécurisée et pensée pour les performances, conçue pour démarrer rapidement puis évoluer vers un bot Discord de grande taille.
+Une base Discord.js v14 en TypeScript strict avec découverte automatique des commandes slash. La commande `/ping` permet de vérifier le démarrage. La commande `/clear` sert d’exemple de modération.
 
-## Pourquoi cette template ?
+## Lancer ta première commande
 
-- ⚡ Intents Discord minimaux
-- 🧩 Découverte automatique des commandes
-- 🗂️ Commandes organisées par domaine
-- 🧠 TypeScript strict
-- 🛡️ Permissions, cooldowns et erreurs centralisés
-- 🧪 Tests Vitest
-- 🔍 ESLint + Prettier
-- 🔄 CI GitHub
-- 🔐 Dependabot + CodeQL
-- 🩺 `/health` et `/ready`
-- 📴 Arrêt propre du processus
-- 🚀 Déploiement des commandes séparé du démarrage
+1. Installe **Node.js 24 LTS (24.17 ou plus récent)**. Si tu utilises nvm, lance `nvm install` puis `nvm use` depuis le dossier du dépôt.
+2. Crée une application dans le [portail développeur Discord](https://discord.com/developers/applications). Copie l’**Application ID** depuis **General Information** et le jeton depuis **Bot**. Dans **Installation**, configure **Guild Install** avec les scopes `bot` et `applications.commands`, puis utilise le lien d’installation pour ajouter le bot à un serveur que tu peux gérer.
+3. Clone le dépôt et installe les dépendances.
 
-## Installation
+   ```sh
+   git clone https://github.com/Pt74bsx/discordjs-typescript-bot-template.git
+   cd discordjs-typescript-bot-template
+   npm ci
+   cp .env.example .env
+   ```
 
-Prérequis : **Node.js 20.19+**
+   Sur PowerShell, remplace la dernière ligne par `Copy-Item .env.example .env`.
+4. Renseigne le jeton du bot, l’identifiant de l’application et celui du serveur de test dans `.env`. Pour copier l’identifiant du serveur, active le **mode développeur** dans Discord, puis fais un clic droit sur l’icône du serveur.
 
-```bash
-git clone <URL_DU_REPO>
-cd <DOSSIER_DU_REPO>
-npm install
-cp .env.example .env
-```
+   ```dotenv
+   DISCORD_TOKEN=ton_jeton
+   CLIENT_ID=id_de_ton_application
+   GUILD_ID=id_de_ton_serveur_de_test
+   ```
 
-Configure ensuite :
+   Garde le jeton privé. Avec `GUILD_ID`, les commandes sont enregistrées dans ton serveur de test.
+5. Enregistre les commandes slash et démarre le bot.
 
-```env
-DISCORD_TOKEN=ton_token
-CLIENT_ID=ton_client_id
-```
+   ```sh
+   npm run deploy
+   npm run dev
+   ```
 
-Pour le développement, tu peux aussi ajouter :
-
-```env
-GUILD_ID=ton_serveur_de_test
-```
-
-Puis :
-
-```bash
-npm run typecheck
-npm run build
-npm run deploy
-npm start
-```
-
-## Développement
-
-```bash
-npm run dev:watch
-npm run lint
-npm test
-npm run verify
-```
+   Une fois le bot en ligne, lance **`/ping`** dans ton serveur de test. Le bot doit répondre avec les temps de traitement et de latence.
 
 ## Ajouter une commande
 
-Ajoute simplement un fichier dans une catégorie de :
+Crée un fichier TypeScript avec un export par défaut dans `src/commands/`. Le chargeur le découvre automatiquement. Relance `npm run deploy` si tu changes le nom, la description ou les options de la commande. Consulte [l’exemple de commande](docs/COMMANDS.md).
 
-```text
-src/commands/
-```
-
-Le loader découvre automatiquement les commandes. Aucun registre central n'est nécessaire.
-
-## Architecture
-
-```text
-src/
-├── commands/
-├── config/
-├── events/
-├── handlers/
-├── types/
-├── utils/
-├── deploy.ts
-├── healthServer.ts
-└── index.ts
-```
-
-L'architecture est volontairement légère aujourd'hui, tout en laissant une voie claire vers une couche services, une base de données, Redis, des workers et le sharding.
+Lance `npm run verify` pour vérifier le lint, les types, les tests et la compilation. GitHub Actions exécute les mêmes contrôles. Après compilation, `npm start` lance la version compilée du bot.
 
 ## Documentation
 
-Consulte le [`README.md`](README.md) principal pour la documentation complète en anglais, ou le dossier [`docs/`](docs/).
+- [Architecture](docs/ARCHITECTURE.md)
+- [Catégories de commandes](docs/COMMAND-CATEGORIES.md)
+- [Production et endpoints de santé](docs/PRODUCTION.md)
+- [Contribuer](CONTRIBUTING.md) et [sécurité](SECURITY.md)
 
-## 👤 Auteur
-
-Créée et maintenue par **[Pt74bsx (Romain-Augusto)](https://github.com/Pt74bsx)**.
-
-Si cette template t'est utile pour créer ton bot Discord, pense à laisser une ⭐ au repository : cela aide le projet à toucher davantage de développeurs.
-
-## Licence
-
-MIT.
+Maintenu par [Pt74bsx (Romain-Augusto)](https://github.com/Pt74bsx). [Licence MIT](LICENSE).

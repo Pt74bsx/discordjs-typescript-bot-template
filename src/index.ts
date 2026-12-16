@@ -19,7 +19,7 @@ const shutdown = async (reason: string, exitCode = 0): Promise<void> => {
 
   try {
     if (healthServer) await closeHealthServer(healthServer);
-    client.destroy();
+    await client.destroy();
   } catch (error) {
     logger.error('Erreur pendant l’arrêt', error);
     exitCode = 1;
